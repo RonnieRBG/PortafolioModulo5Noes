@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "libros")
@@ -20,9 +21,11 @@ public class Libro {
 	private Long id;
 	
 	 @Column(nullable = false)
+	 @NotBlank(message = "El título no puede estar vacío")
 	public String titulo;
 	 
 	 @Column(nullable = false)
+	 @NotBlank(message = "no puede estar vacío")
 	 public Long anioPublicacion;
 	
 	  @ManyToOne
@@ -53,6 +56,22 @@ public class Libro {
 		return titulo;
 	}
 
+	public Libro(Long id, String titulo, Long anioPublicacion, Autor autor) {
+		super();
+		this.id = id;
+		this.titulo = titulo;
+		this.anioPublicacion = anioPublicacion;
+		this.autor = autor;
+	}
+
+	public Autor getAutor() {
+		return autor;
+	}
+
+	public void setAutor(Autor autor) {
+		this.autor = autor;
+	}
+
 	public void setTitulo(String titulo) {
 		this.titulo = titulo;
 	}
@@ -61,8 +80,8 @@ public class Libro {
 		return anioPublicacion;
 	}
 
-	public void setAnioPublicacion(Long anioPublicacion) {
-		this.anioPublicacion = anioPublicacion;
+	public void setAnioPublicacion(long anioPublicacion2) {
+		this.anioPublicacion = anioPublicacion2;
 	}
 
 

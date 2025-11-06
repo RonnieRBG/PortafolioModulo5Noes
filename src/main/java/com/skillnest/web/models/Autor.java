@@ -22,7 +22,9 @@ public class Autor {
 	    private List<Libro> libros;
 
 	    public Autor() {}
-	    public Autor(String nombre) { this.nombre = nombre; }
+	    public Autor(String nombre) { 
+	    	this.nombre = nombre; 
+	    	}
 
 	    // Getters y Setters
 	    public Long getId() { 
