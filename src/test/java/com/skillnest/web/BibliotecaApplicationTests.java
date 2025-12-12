@@ -19,8 +19,7 @@ class TransaccionTest {
     void testTransaccionRollback() {
         System.out.println("▶ Iniciando prueba de transacción...");
 
-        // Simula error: título vacío
-        try {
+               try {
             libroServiceJpa.registrarAutorYLibro("Autor de prueba", "", 2025);
             Assertions.fail("❌ La prueba debería fallar porque el título está vacío");
         } catch (Exception e) {
